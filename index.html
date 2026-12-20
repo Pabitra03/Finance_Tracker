@@ -1,340 +1,814 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Finance Tracker</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Open+Sans:wght@400;600&display=swap"
-        rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ledgerly — Personal Finance Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ledgerly_theme");
+        if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
-
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container-fluid">
-            <a href="index.html" class="logo"></i>  Finance Tracker</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto" id="navbaritems">
-                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#tracker">Use Tracker</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#how-it-works">How it Works</a></li>
-                    <li class="nav-item"><a class="nav-link" href="support.html">Support</a></li>
-                </ul>
-                <div class="navbar-buttons">
-                    <a href="login_screen.html" class="btn btn-outline-light me-2">
-                        <i class="fas fa-sign-in-alt"></i> Log In
-                    </a>
-                    <a href="sign_up.html" class="btn btn-outline-light">
-                        <i class="fas fa-user-plus"></i> Sign Up
-                    </a>
-                </div>
-                <div class="dropdown ms-auto dropdown-buttons d-none">
-                    <button class="btn btn-outline-light dropdown-toggle" type="button" id="dropdownMenuButton"
-                        data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="fas fa-user-circle"></i> Account
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
-                        <li>
-                            <a class="dropdown-item" href="login_screen.html">
-                                <i class="fas fa-sign-in-alt"></i> Log In
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item" href="sign_up.html">
-                                <i class="fas fa-user-plus"></i> Sign Up
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </nav>
+  <div class="app-shell">
+    <!-- Sidebar Backdrop (mobile) -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
-    <section class="section-box" class="container-fluid">
-        <div class="main-landing">
-            <div class="content">
-                <h1 class="under-welcome-h1">Take Control of Your Finances</h1>
-                <div class="under-h1"></div>
-                <p class="under-welcome-p">
-                    Track your income and expenses effortlessly. Manage your budget, set
-                    financial goals, and make smarter decisions for more secure future.
-                </p>
-                <button class="under-welcome-btn"><a href="sign_up.html"
-                        style="text-decoration: none; color: white;">Sign Up</a></button>
-            </div>
-            <div class="under-welcome-image">
-                <img src="makeme.png" alt="Power Finance" />
-            </div>
-        </div>
-    </section>
-    <div id="tracker" class="arrow">
-        <a href="#tracker " class="scroll-link">
-            <!-- <span></span> -->
-            <!-- <span></span> -->
-            <span></span>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M4 19h16"></path>
+              <path d="M7 15v-4"></path>
+              <path d="M12 15V7"></path>
+              <path d="M17 15v-6"></path>
+            </svg>
+          </span>
+          <span>Ledgerly</span>
         </a>
-    </div>
+        <button type="button" class="sidebar-close" id="sidebar-close" aria-label="Close navigation">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
 
-    <section id="use-tracker" class="container mt-4">
-        <br>
-        <br>
-        <h2 class="text-center">Access Your Personal Finance Tracker</h2>
-        <div class="card p-4 my-4">
-            <h3 class="text-center text-white bg-primary p-2 rounded" id="current-balance-box">Current Balance:
-                &#8377;0.00</h3>
-            <div class="row">
-                <div class="col-md-3 col-6">
-                    <label for="currency" class="form-label">Select Currency:</label>
-                    <select id="currency" class="form-select">
-                        <option>INR</option>
-                        <option>USD</option>
-                        <option>EUR</option>
-                    </select>
-                </div>
-                <div class="col-md-3 col-6">
-                    <label for="date" class="form-label">Choose Date:</label>
-                    <input type="date" id="date" class="form-control">
-                </div>
-                <div class="col-md-3 col-6">
-                    <label for="description" class="form-label">Description:</label>
-                    <input type="text" id="description" class="form-control" placeholder="Description">
-                </div>
-                <div class="col-md-3 col-6">
-                    <label for="amount" class="form-label">Amount:</label>
-                    <input type="number" id="amount" class="form-control" placeholder="Amount">
-                </div>
-            </div>
-            <div class="row mt-3">
-                <div class="col-md-6 col-12">
-                    <label for="type" class="form-label">Type:</label>
-                    <select id="type" class="form-select">
-                        <option>Income</option>
-                        <option>Expense</option>
-                    </select>
-                </div>
-                <div class="col-md-6 col-12 text-end mt-4">
-                    <button class="btn btn-success" id="add-transaction">Add Transaction</button>
-                    <button class="btn btn-info text-white" id="export-transactions">Export</button>
-                </div>
-            </div>
+      <nav class="sidebar-nav">
+        <div>
+          <div class="nav-group-label">Workspace</div>
+          <div class="nav-list">
+            <button type="button" class="nav-item active" data-view="overview">
+              <svg class="icon" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              </svg>
+              <span>Overview</span>
+            </button>
+            <button type="button" class="nav-item" data-view="transactions">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M4 7h16"></path>
+                <path d="M4 12h16"></path>
+                <path d="M4 17h10"></path>
+              </svg>
+              <span>Transactions</span>
+              <span class="nav-badge tabular" id="nav-tx-count">0</span>
+            </button>
+            <button type="button" class="nav-item" data-view="budgets">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M12 3v18"></path>
+                <path d="M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.8 5 3.3 5 1.4 5 3.4-2.2 3.3-5 3.3-5-1.2-5-3.2"></path>
+              </svg>
+              <span>Budgets</span>
+            </button>
+            <button type="button" class="nav-item" data-view="goals">
+              <svg class="icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="5"></circle>
+                <circle cx="12" cy="12" r="1.5"></circle>
+              </svg>
+              <span>Goals</span>
+            </button>
+            <button type="button" class="nav-item" data-view="analytics">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M3 17l6-6 4 4 8-8"></path>
+                <path d="M16 7h5v5"></path>
+              </svg>
+              <span>Analytics</span>
+            </button>
+          </div>
         </div>
 
-        <div class="table-responsive">
-            <table class="table table-striped table-bordered">
-                <thead class="table-dark">
-                    <tr>
-                        <th>Date</th>
-                        <th>Description</th>
-                        <th>Amount</th>
-                        <th>Type</th>
-                        <th>Action</th>
-                    </tr>
+        <div>
+          <div class="nav-group-label">Account</div>
+          <div class="nav-list">
+            <button type="button" class="nav-item" data-view="settings">
+              <svg class="icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+              <span>Settings</span>
+            </button>
+            <a class="nav-item" href="support.html">
+              <svg class="icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M9.5 9a2.5 2.5 0 0 1 4.9.7c0 1.8-2.4 2.1-2.4 3.8"></path>
+                <circle cx="12" cy="17" r="0.6" fill="currentColor"></circle>
+              </svg>
+              <span>Help &amp; Support</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="account-card">
+          <div class="avatar" id="user-avatar">G</div>
+          <div class="account-info">
+            <div class="account-name" id="user-name">Guest Workspace</div>
+            <div class="account-email" id="user-email">Saved locally</div>
+          </div>
+        </div>
+        <div class="account-actions" id="account-actions-guest">
+          <a href="login_screen.html" class="btn btn-secondary btn-sm">Log in</a>
+          <a href="sign_up.html" class="btn btn-primary btn-sm">Sign up</a>
+        </div>
+        <div class="account-actions hidden" id="account-actions-user">
+          <button type="button" class="btn btn-secondary btn-sm" id="logout-btn">Sign out</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-btn" id="menu-btn" aria-label="Open navigation">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+          </button>
+          <div class="page-title-wrap">
+            <h1 class="page-title" id="page-title">Overview</h1>
+            <p class="page-subtitle" id="page-subtitle">Your financial summary for the selected month</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="month-switcher" id="month-switcher" aria-label="Select month">
+            <button type="button" class="month-btn" id="month-prev" aria-label="Previous month">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg>
+            </button>
+            <span class="month-label tabular" id="month-label">Dec 2026</span>
+            <button type="button" class="month-btn" id="month-next" aria-label="Next month">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg>
+            </button>
+          </div>
+
+          <label for="currency-select" class="sr-only">Currency</label>
+          <select id="currency-select" class="currency-select" title="Display currency">
+            <option value="INR">INR ₹</option>
+            <option value="USD">USD $</option>
+            <option value="EUR">EUR €</option>
+            <option value="GBP">GBP £</option>
+          </select>
+
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+            <svg class="icon" id="theme-icon-moon" viewBox="0 0 24 24">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+            </svg>
+            <svg class="icon hidden" id="theme-icon-sun" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="btn btn-primary" id="open-add-tx">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+            <span class="btn-label-hide-sm">Add Transaction</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="content">
+        <!-- ==================== OVERVIEW VIEW ==================== -->
+        <section class="view-section active" id="view-overview" aria-label="Overview">
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Net Balance</span>
+                <span class="kpi-icon neutral" aria-hidden="true">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24">
+                    <rect x="3" y="6" width="18" height="12" rx="2"></rect>
+                    <circle cx="16" cy="12" r="1.2" fill="currentColor"></circle>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value tabular" id="kpi-balance">₹0.00</div>
+              <div class="kpi-meta" id="kpi-balance-meta">All-time cumulative cash flow</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Monthly Income</span>
+                <span class="kpi-icon income" aria-hidden="true">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24">
+                    <path d="M12 19V5"></path>
+                    <path d="M6 11l6-6 6 6"></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value tabular" id="kpi-income">₹0.00</div>
+              <div class="kpi-meta" id="kpi-income-meta"></div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Monthly Expenses</span>
+                <span class="kpi-icon expense" aria-hidden="true">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24">
+                    <path d="M12 5v14"></path>
+                    <path d="M18 13l-6 6-6-6"></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value tabular" id="kpi-expense">₹0.00</div>
+              <div class="kpi-meta" id="kpi-expense-meta"></div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Savings Rate</span>
+                <span class="kpi-icon warning" aria-hidden="true">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24">
+                    <path d="M19 5 5 19"></path>
+                    <circle cx="7.5" cy="7.5" r="2"></circle>
+                    <circle cx="16.5" cy="16.5" r="2"></circle>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value tabular" id="kpi-savings-rate">0%</div>
+              <div class="kpi-meta" id="kpi-savings-meta"></div>
+            </article>
+          </div>
+
+          <!-- Charts row -->
+          <div class="dashboard-grid">
+            <article class="card">
+              <div class="card-header no-border">
+                <div>
+                  <h2 class="card-title">Cash Flow</h2>
+                  <p class="card-subtitle">Income vs. expenses over the last 6 months</p>
+                </div>
+                <div class="chart-legend-inline">
+                  <span><span class="legend-dot" style="background: var(--income);"></span>Income</span>
+                  <span><span class="legend-dot" style="background: var(--expense);"></span>Expenses</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-container" id="cashflow-chart"></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header no-border">
+                <div>
+                  <h2 class="card-title">Spending by Category</h2>
+                  <p class="card-subtitle" id="donut-subtitle">Current month breakdown</p>
+                </div>
+              </div>
+              <div class="card-body" id="donut-chart-body"></div>
+            </article>
+          </div>
+
+          <!-- Recent Transactions & Budgets -->
+          <div class="dashboard-grid">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Recent Transactions</h2>
+                  <p class="card-subtitle">Latest entries recorded in this month</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-goto="transactions">
+                  View all
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                </button>
+              </div>
+              <div class="table-scroll" id="recent-tx-container"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Budget Progress</h2>
+                  <p class="card-subtitle">Top spending limits for this month</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-goto="budgets">
+                  Manage
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                </button>
+              </div>
+              <div class="card-body" id="overview-budgets-body"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== TRANSACTIONS VIEW ==================== -->
+        <section class="view-section" id="view-transactions" aria-label="Transactions">
+          <div class="section-toolbar">
+            <div class="summary-strip" style="flex:1;">
+              <div class="summary-chip">
+                <span class="summary-chip-label">Filtered Income</span>
+                <span class="summary-chip-val income tabular" id="tx-sum-income">₹0.00</span>
+              </div>
+              <div class="summary-chip">
+                <span class="summary-chip-label">Filtered Expenses</span>
+                <span class="summary-chip-val expense tabular" id="tx-sum-expense">₹0.00</span>
+              </div>
+              <div class="summary-chip">
+                <span class="summary-chip-label">Net Cash Flow</span>
+                <span class="summary-chip-val tabular" id="tx-sum-net">₹0.00</span>
+              </div>
+            </div>
+            <div class="toolbar-actions no-print">
+              <button type="button" class="btn btn-secondary" id="import-csv-btn">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"></path></svg>
+                Import CSV
+              </button>
+              <button type="button" class="btn btn-secondary" id="export-csv-btn">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>
+                Export CSV
+              </button>
+              <button type="button" class="btn btn-secondary" id="print-report-btn">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="7"></rect></svg>
+                Print / PDF
+              </button>
+              <input type="file" id="import-csv-input" accept=".csv,text/csv" class="hidden">
+            </div>
+          </div>
+
+          <article class="card">
+            <div class="filters-bar no-print">
+              <div class="search-wrap">
+                <svg class="icon icon-sm" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="M20 20l-3.5-3.5"></path>
+                </svg>
+                <input type="search" id="tx-search" class="form-control" placeholder="Search description, category, notes...">
+              </div>
+              <select id="tx-filter-scope" class="form-control" aria-label="Filter by period">
+                <option value="month">Selected Month</option>
+                <option value="all">All Time</option>
+              </select>
+              <select id="tx-filter-type" class="form-control" aria-label="Filter by type">
+                <option value="all">All Types</option>
+                <option value="income">Income Only</option>
+                <option value="expense">Expenses Only</option>
+              </select>
+              <select id="tx-filter-category" class="form-control" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+              </select>
+              <select id="tx-sort" class="form-control" aria-label="Sort transactions">
+                <option value="date-desc">Newest First</option>
+                <option value="date-asc">Oldest First</option>
+                <option value="amount-desc">Amount: High to Low</option>
+                <option value="amount-asc">Amount: Low to High</option>
+              </select>
+            </div>
+
+            <div class="bulk-bar hidden no-print" id="bulk-bar">
+              <span id="bulk-count">0 selected</span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-secondary btn-sm" id="bulk-clear">Clear</button>
+                <button type="button" class="btn btn-danger btn-sm" id="bulk-delete">Delete Selected</button>
+              </div>
+            </div>
+
+            <div class="table-scroll" id="transactions-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="align-center no-print" style="width:42px;">
+                      <input type="checkbox" class="checkbox" id="tx-select-all" aria-label="Select all transactions">
+                    </th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Method</th>
+                    <th class="align-right">Amount</th>
+                    <th class="align-right no-print" style="width:88px;">Actions</th>
+                  </tr>
                 </thead>
-                <tbody>
-                </tbody>
-            </table>
-        </div>
-    </section>
-
-
-    <section>
-        <div id="how-it-works" class="container mt-5 mb-5 rounded">
-            <h2 class="text-center">How it Works</h2>
-            <div class="card">
-                <div class="row">
-                    <div class="col-md-3">
-                        <i class="fas fa-user-plus text-warning"></i>
-                        <h4>Create an Account</h4>
-                        <p>Sign up with your email to access your personalized dashboard and start your journey to
-                            better financial management.</p>
-                    </div>
-                    <div class="col-md-3">
-                        <i class="fas fa-cogs text-info"></i>
-                        <h4>Customize Currencies</h4>
-                        <p>Personalize your finance tracker to match your preferred currencies, exchange rates, and
-                            budgeting goals.</p>
-                    </div>
-                    <div class="col-md-3">
-                        <i class="fas fa-lock text-info"></i>
-                        <h4>Secure Data Protection</h4>
-                        <p>Keep your financial data safe with advanced encryption and secure cloud storage for easy
-                            access across all devices.</p>
-                    </div>
-                    <div class="col-md-3">
-                        <i class="fas fa-edit text-success"></i>
-                        <h4>Edit and Ease</h4>
-                        <p>Easily edit and manage your finances with a user-friendly interface, giving you full control
-                            over your records at all times.</p>
-                    </div>
-                </div>
-                <div class="text-center mt-4">
-                    <button class="btn btn-warning">Get Started Now</button>
-                </div>
+                <tbody id="transactions-tbody"></tbody>
+              </table>
             </div>
-        </div>
-    </section>
 
-    <footer class="bg-dark text-center text-white py-4">
-        <div class="container">
-            <p class="mb-3">&copy; 2024 Finance Tracker | All Rights Reserved</p>
-            <div class="social-icons d-flex justify-content-center">
-                <a href="#" class="text-white mx-3" aria-label="Instagram">
-                    <i class="fab fa-instagram fa-2x"></i>
-                </a>
-                <a href="#" class="text-white mx-3" aria-label="Facebook">
-                    <i class="fab fa-facebook-f fa-2x"></i>
-                </a>
-                <a href="#" class="text-white mx-3" aria-label="GitHub">
-                    <i class="fab fa-github fa-2x"></i>
-                </a>
-                <a href="#" class="text-white mx-3" aria-label="Google">
-                    <i class="fab fa-google fa-2x"></i>
-                </a>
+            <div class="mobile-tx-list" id="transactions-mobile-list"></div>
+            <div id="transactions-empty"></div>
+          </article>
+        </section>
+
+        <!-- ==================== BUDGETS VIEW ==================== -->
+        <section class="view-section" id="view-budgets" aria-label="Budgets">
+          <article class="card budget-overview-card">
+            <div class="section-toolbar">
+              <div>
+                <h2 class="card-title">Monthly Budget Summary</h2>
+                <p class="card-subtitle" id="budget-summary-subtitle">Tracking limits against your expenses</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="open-add-budget">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+                Add Budget
+              </button>
             </div>
+            <div class="budget-overview-stats">
+              <div>
+                <div class="overview-stat-label">Total Budgeted</div>
+                <div class="overview-stat-value tabular" id="budget-total-limit">₹0.00</div>
+              </div>
+              <div>
+                <div class="overview-stat-label">Total Spent</div>
+                <div class="overview-stat-value tabular" id="budget-total-spent">₹0.00</div>
+              </div>
+              <div>
+                <div class="overview-stat-label">Remaining</div>
+                <div class="overview-stat-value tabular" id="budget-total-remaining">₹0.00</div>
+              </div>
+              <div>
+                <div class="overview-stat-label">Safe Daily Spend</div>
+                <div class="overview-stat-value tabular" id="budget-safe-daily">₹0.00</div>
+              </div>
+            </div>
+            <div class="progress-track lg">
+              <div class="progress-fill" id="budget-overall-bar" style="width:0%"></div>
+            </div>
+          </article>
+
+          <div class="budget-grid" id="budgets-grid"></div>
+        </section>
+
+        <!-- ==================== GOALS VIEW ==================== -->
+        <section class="view-section" id="view-goals" aria-label="Savings Goals">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="card-title">Savings Goals</h2>
+              <p class="card-subtitle">Set target amounts and track your progress month by month</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="open-add-goal">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+              New Goal
+            </button>
+          </div>
+
+          <div class="goals-grid" id="goals-grid"></div>
+        </section>
+
+        <!-- ==================== ANALYTICS VIEW ==================== -->
+        <section class="view-section" id="view-analytics" aria-label="Analytics">
+          <div class="dashboard-grid">
+            <article class="card">
+              <div class="card-header no-border">
+                <div>
+                  <h2 class="card-title">Net Balance Trend</h2>
+                  <p class="card-subtitle">Cumulative balance progression over the last 6 months</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-container" id="networth-chart"></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header no-border">
+                <div>
+                  <h2 class="card-title">Financial Insights</h2>
+                  <p class="card-subtitle">Calculated from your recorded transactions</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="insights-grid" id="insights-grid"></div>
+              </div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Category Breakdown</h2>
+                <p class="card-subtitle">Ranked expenses for the selected month</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="ranked-list" id="ranked-categories"></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ==================== SETTINGS VIEW ==================== -->
+        <section class="view-section" id="view-settings" aria-label="Settings">
+          <div class="settings-grid">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Preferences</h2>
+                  <p class="card-subtitle">Customize appearance and default currency</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-label">Theme</div>
+                    <div class="setting-desc">Switch between light and neutral dark mode</div>
+                  </div>
+                  <div class="segmented" role="group" aria-label="Theme">
+                    <button type="button" id="pref-theme-light">Light</button>
+                    <button type="button" id="pref-theme-dark">Dark</button>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-label">Display Currency</div>
+                    <div class="setting-desc">Values are converted using reference FX rates</div>
+                  </div>
+                  <select id="pref-currency" class="currency-select" aria-label="Default currency">
+                    <option value="INR">INR (₹)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="GBP">GBP (£)</option>
+                  </select>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-label">Reference Rates</div>
+                    <div class="setting-desc">1 USD = ₹84.00 &middot; €0.92 &middot; £0.79 (base stored in INR)</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Profile</h2>
+                  <p class="card-subtitle">Stored locally in your browser</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <form id="profile-form" class="form-grid">
+                  <div class="form-group full">
+                    <label for="profile-name" class="form-label">Display Name</label>
+                    <input type="text" id="profile-name" class="form-control" placeholder="Your name">
+                  </div>
+                  <div class="form-group full">
+                    <label for="profile-email" class="form-label">Email Address</label>
+                    <input type="email" id="profile-email" class="form-control" placeholder="you@example.com">
+                  </div>
+                  <div class="form-group full" style="flex-direction:row; justify-content:flex-end;">
+                    <button type="submit" class="btn btn-primary btn-sm">Save Profile</button>
+                  </div>
+                </form>
+              </div>
+            </article>
+
+            <article class="card" style="grid-column: 1 / -1;">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Data &amp; Backup</h2>
+                  <p class="card-subtitle">All records stay on your device in browser storage — export anytime</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="data-btn-grid">
+                  <button type="button" class="btn btn-secondary" id="backup-json-btn">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>
+                    Download JSON Backup
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="restore-json-btn">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"></path></svg>
+                    Restore JSON Backup
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="reset-demo-btn">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
+                    Load Sample Data
+                  </button>
+                  <button type="button" class="btn btn-danger-outline" id="clear-data-btn">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"></path></svg>
+                    Clear All Data
+                  </button>
+                  <input type="file" id="restore-json-input" accept=".json,application/json" class="hidden">
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Add / Edit Transaction Modal -->
+  <div class="modal-overlay" id="tx-modal" role="dialog" aria-modal="true" aria-labelledby="tx-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="tx-modal-title">Add Transaction</h2>
+        <button type="button" class="btn-icon-only" data-close-modal="tx-modal" aria-label="Close">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <form id="tx-form" novalidate>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group full">
+              <span class="form-label">Transaction Type</span>
+              <div class="type-toggle">
+                <button type="button" id="tx-type-expense" class="active expense">Expense</button>
+                <button type="button" id="tx-type-income">Income</button>
+              </div>
+              <input type="hidden" id="tx-type" value="expense">
+            </div>
+
+            <div class="form-group">
+              <label for="tx-amount" class="form-label">Amount (<span id="tx-currency-label">₹</span>) *</label>
+              <input type="number" step="0.01" min="0.01" id="tx-amount" class="form-control tabular" placeholder="0.00" required>
+            </div>
+
+            <div class="form-group">
+              <label for="tx-date" class="form-label">Date *</label>
+              <input type="date" id="tx-date" class="form-control" required>
+            </div>
+
+            <div class="form-group full">
+              <label for="tx-description" class="form-label">Description *</label>
+              <input type="text" id="tx-description" class="form-control" placeholder="e.g., Weekly groceries, Monthly salary" required>
+            </div>
+
+            <div class="form-group">
+              <label for="tx-category" class="form-label">Category</label>
+              <select id="tx-category" class="form-control"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="tx-method" class="form-label">Payment Method</label>
+              <select id="tx-method" class="form-control">
+                <option value="UPI">UPI</option>
+                <option value="Card">Debit / Credit Card</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Cash">Cash</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="tx-note" class="form-label">Notes (optional)</label>
+              <input type="text" id="tx-note" class="form-control" placeholder="Add a short reference or memo">
+            </div>
+
+            <div class="form-group full">
+              <label class="checkbox-row">
+                <input type="checkbox" class="checkbox" id="tx-recurring">
+                <span>Mark as recurring monthly entry</span>
+              </label>
+            </div>
+
+            <div class="form-group full">
+              <div class="form-error" id="tx-form-error"></div>
+            </div>
+          </div>
         </div>
-    </footer>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="tx-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="tx-submit-btn">Save Transaction</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-    
-    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.2/pdfmake.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.2/vfs_fonts.js"></script>
-    <script>
-        $(document).ready(function () {
-            const $transactionTable = $("table tbody");
-            let transactions = [];
-            let editedTransaction = null;
-            let currencySymbol = "₹";
-            const currencyMap = {
-                INR: "₹",
-                USD: "$",
-                EUR: "€"
-            };
+  <!-- Add / Edit Budget Modal -->
+  <div class="modal-overlay" id="budget-modal" role="dialog" aria-modal="true" aria-labelledby="budget-modal-title">
+    <div class="modal-dialog sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="budget-modal-title">Set Category Budget</h2>
+        <button type="button" class="btn-icon-only" data-close-modal="budget-modal" aria-label="Close">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <form id="budget-form" novalidate>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="budget-category" class="form-label">Expense Category</label>
+              <select id="budget-category" class="form-control"></select>
+            </div>
+            <div class="form-group full">
+              <label for="budget-limit" class="form-label">Monthly Limit (<span id="budget-currency-label">₹</span>) *</label>
+              <input type="number" step="0.01" min="1" id="budget-limit" class="form-control tabular" placeholder="10000" required>
+            </div>
+            <div class="form-group full">
+              <div class="form-error" id="budget-form-error"></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="budget-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Budget</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-            $("#currency").on("change", function () {
-                currencySymbol = currencyMap[$(this).val()] || "₹";
-                updateBalance();
-                updateTransactionTable();
-            });
+  <!-- Add / Edit Goal Modal -->
+  <div class="modal-overlay" id="goal-modal" role="dialog" aria-modal="true" aria-labelledby="goal-modal-title">
+    <div class="modal-dialog sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="goal-modal-title">New Savings Goal</h2>
+        <button type="button" class="btn-icon-only" data-close-modal="goal-modal" aria-label="Close">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <form id="goal-form" novalidate>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="goal-name" class="form-label">Goal Name *</label>
+              <input type="text" id="goal-name" class="form-control" placeholder="e.g., Emergency Fund" required>
+            </div>
+            <div class="form-group">
+              <label for="goal-target" class="form-label">Target (<span id="goal-currency-label">₹</span>) *</label>
+              <input type="number" step="0.01" min="1" id="goal-target" class="form-control tabular" placeholder="100000" required>
+            </div>
+            <div class="form-group">
+              <label for="goal-saved" class="form-label">Already Saved</label>
+              <input type="number" step="0.01" min="0" id="goal-saved" class="form-control tabular" placeholder="0">
+            </div>
+            <div class="form-group full">
+              <label for="goal-deadline" class="form-label">Target Date *</label>
+              <input type="date" id="goal-deadline" class="form-control" required>
+            </div>
+            <div class="form-group full">
+              <div class="form-error" id="goal-form-error"></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="goal-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Goal</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-            function updateBalance() {
-                const balance = transactions.reduce((acc, transaction) => {
-                    return transaction.type === "Income" ? acc + transaction.amount : acc - transaction.amount;
-                }, 0);
-                $("#current-balance-box").html(`Current Balance: ${currencySymbol}${balance.toFixed(2)}`);
-            }
+  <!-- Contribute to Goal Modal -->
+  <div class="modal-overlay" id="contrib-modal" role="dialog" aria-modal="true" aria-labelledby="contrib-modal-title">
+    <div class="modal-dialog sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="contrib-modal-title">Add Contribution</h2>
+        <button type="button" class="btn-icon-only" data-close-modal="contrib-modal" aria-label="Close">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <form id="contrib-form" novalidate>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group full">
+              <p class="card-subtitle" id="contrib-goal-name"></p>
+            </div>
+            <div class="form-group full">
+              <label for="contrib-amount" class="form-label">Amount (<span id="contrib-currency-label">₹</span>) *</label>
+              <input type="number" step="0.01" min="1" id="contrib-amount" class="form-control tabular" placeholder="5000" required>
+            </div>
+            <div class="form-group full">
+              <label class="checkbox-row">
+                <input type="checkbox" class="checkbox" id="contrib-log-tx" checked>
+                <span>Also record as a Savings expense transaction</span>
+              </label>
+            </div>
+            <div class="form-group full">
+              <div class="form-error" id="contrib-form-error"></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="contrib-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Funds</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-            function updateTransactionTable() {
-                $transactionTable.empty();
-                transactions.forEach((transaction, index) => {
-                    const row = `
-                        <tr data-index="${index}">
-                            <td>${transaction.date}</td>
-                            <td>${transaction.description}</td>
-                            <td>${currencySymbol}${transaction.amount.toFixed(2)}</td>
-                            <td>${transaction.type}</td>
-                            <td>
-                                <button class="btn btn-warning btn-sm edit-btn">Edit</button>
-                                <button class="btn btn-danger btn-sm delete-btn">Delete</button>
-                                <button class="btn btn-success btn-sm save-btn d-none">Save</button>
-                            </td>
-                        </tr>`;
-                    $transactionTable.append(row);
-                });
-            }
+  <!-- Confirm Modal -->
+  <div class="modal-overlay" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-dialog sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="confirm-title">Confirm Action</h2>
+        <button type="button" class="btn-icon-only" data-close-modal="confirm-modal" aria-label="Close">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message" style="font-size:0.88rem; color:var(--text-secondary);"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="confirm-modal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok-btn">Confirm</button>
+      </div>
+    </div>
+  </div>
 
-            function addTransaction() {
-                const date = $("#date").val();
-                const description = $("#description").val();
-                const amount = parseFloat($("#amount").val());
-                const type = $("#type").val();
+  <!-- Tooltip & Toast -->
+  <div class="chart-tooltip" id="chart-tooltip"></div>
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
-                if (!date || !description || isNaN(amount)) {
-                    alert("All fields are required!");
-                    return;
-                }
-
-                const transaction = { date, description, amount, type };
-
-                if (editedTransaction !== null) {
-                    transactions[editedTransaction] = transaction;
-                    editedTransaction = null;
-                } else {
-                    transactions.push(transaction);
-                }
-
-                updateTransactionTable();
-                updateBalance();
-
-                $("#date").val("");
-                $("#description").val("");
-                $("#amount").val("");
-                $("#type").val("Income");
-            }
-
-            $("#add-transaction").on("click", addTransaction);
-
-            $transactionTable.on("click", ".edit-btn", function () {
-                const $row = $(this).closest("tr");
-                const index = $row.data("index");
-                const transaction = transactions[index];
-
-                $("#date").val(transaction.date);
-                $("#description").val(transaction.description);
-                $("#amount").val(transaction.amount);
-                $("#type").val(transaction.type);
-
-                editedTransaction = index;
-                $row.find(".save-btn").removeClass("d-none");
-                $(this).addClass("d-none");
-            });
-
-            $transactionTable.on("click", ".save-btn", function () {
-                addTransaction();
-                updateTransactionTable();
-                updateBalance();
-            });
-
-            $transactionTable.on("click", ".delete-btn", function () {
-                const index = $(this).closest("tr").data("index");
-                transactions.splice(index, 1);
-                updateTransactionTable();
-                updateBalance();
-            });
-
-            $("#export-transactions").on("click", function () {
-                const rows = transactions.map(transaction => [
-                    transaction.date, transaction.description, `${currencySymbol}${transaction.amount.toFixed(2)}`, transaction.type
-                ]);
-
-                const docDefinition = {
-                    content: [
-                        { text: 'Transaction Report', style: 'header' },
-                        {
-                            table: {
-                                headerRows: 1,
-                                widths: ['*', '*', '*', '*'],
-                                body: [
-                                    ['Date', 'Description', 'Amount', 'Type'],
-                                    ...rows
-                                ]
-                            }
-                        }
-                    ]
-                };
-
-                pdfMake.createPdf(docDefinition).download('transactions.pdf');
-            });
-        });
-    </script>
+  <script src="app.js"></script>
 </body>
-
 </html>

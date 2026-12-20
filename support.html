@@ -1,95 +1,258 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Support Page</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body {
-            background-color: #2a2a72;
-            color: white;
-            font-family: Arial, sans-serif;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help &amp; Support — Ledgerly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ledgerly_theme");
+        if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.setAttribute("data-theme", "dark");
         }
-
-        .form-container {
-            background-color: #f8f9fa;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        .form-container h2 {
-            color: #2a2a72;
-        }
-
-        .btn-submit {
-            background-color: #ff4500;
-            color: white;
-        }
-
-        .btn-submit:hover {
-            background-color: #e63900;
-        }
-
-        footer {
-            margin-top: 20px;
-            text-align: center;
-            color: white;
-        }
-
-        footer a {
-            color: #ff4500;
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
-        }
-    </style>
+      } catch (e) {}
+    })();
+  </script>
 </head>
-
-<body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark w-100">
-        <div class="container">
-            <a class="navbar-brand" href="#">Support</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="btn btn-outline-light" href="index.html">Home</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
+<body class="standalone-page">
+  <header class="standalone-nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path d="M4 19h16"></path>
+          <path d="M7 15v-4"></path>
+          <path d="M12 15V7"></path>
+          <path d="M17 15v-6"></path>
+        </svg>
+      </span>
+      <span>Ledgerly</span>
+    </a>
+    <nav class="standalone-nav-links">
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+      </button>
+      <a href="index.html" class="btn btn-primary btn-sm">Back to Dashboard</a>
     </nav>
+  </header>
 
-    <div class="container-fluid min-vh-100 d-flex flex-column justify-content-center align-items-center">
-        <div class="form-container col-12 col-md-8 col-lg-5">
-            <h2 class="text-center mb-4">How can we help you?</h2>
-            <form>
-                <div class="mb-3">
-                    <label for="fullName" class="form-label">Full Name <span class="text-danger">*</span></label>
-                    <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
-                </div>
-                <div class="mb-3">
-                    <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
-                    <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
-                </div>
-                <div class="mb-3">
-                    <label for="query" class="form-label">Query <span class="text-danger">*</span></label>
-                    <textarea class="form-control" id="query" rows="5" placeholder="Type your query here..." required></textarea>
-                </div>
-                <button type="submit" class="btn btn-submit w-100">Submit</button>
-            </form>
-        </div>
-        <footer class="mt-4">
-            <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Contact Us</a>
-        </footer>
+  <main class="support-main">
+    <div class="support-hero">
+      <h1>Help &amp; Support</h1>
+      <p>Find quick answers about backups, currency conversion, and CSV imports, or save a support request below.</p>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
 
+    <div class="support-grid">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Frequently Asked Questions</h2>
+            <p class="card-subtitle">Common questions about managing your Ledgerly workspace</p>
+          </div>
+        </div>
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-q">
+              <span>Where is my financial data stored?</span>
+              <svg class="icon icon-sm faq-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-a">
+              All transactions, budgets, savings goals, and profile details stay privately inside your browser's local storage. Nothing is uploaded to an external database or third-party service.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>How do I move my data to another browser or device?</span>
+              <svg class="icon icon-sm faq-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-a">
+              Open <strong>Settings &rarr; Download JSON Backup</strong> to save a full snapshot. On the new device, use <strong>Restore JSON Backup</strong> to load every transaction, budget, and goal back in.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>What CSV format is supported for imports?</span>
+              <svg class="icon icon-sm faq-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-a">
+              Use a header row followed by columns in this order: <code>Date,Description,Category,Type,Amount,Method,Notes</code>. Dates should use <code>YYYY-MM-DD</code> and Type should be either <code>income</code> or <code>expense</code>.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>How does currency switching work?</span>
+              <svg class="icon icon-sm faq-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-a">
+              Amounts are stored internally in INR and cleanly converted for display and input using built-in reference rates for USD, EUR, and GBP so switching currencies never mixes up magnitudes.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>How do I print a clean PDF statement?</span>
+              <svg class="icon icon-sm faq-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-a">
+              Go to <strong>Transactions</strong>, filter to the month or category you need, and click <strong>Print / PDF</strong>. Navigation bars and buttons are hidden automatically for a crisp report.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Send a Message</h2>
+              <p class="card-subtitle">Submit feedback or log an issue locally</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="auth-alert" id="support-alert" style="margin-bottom:12px;" role="alert"></div>
+            <form class="auth-form" id="support-form" novalidate>
+              <div class="form-group">
+                <label for="sp-name" class="form-label">Full name *</label>
+                <input type="text" id="sp-name" class="form-control" placeholder="Your name" required>
+              </div>
+              <div class="form-group">
+                <label for="sp-email" class="form-label">Email address *</label>
+                <input type="email" id="sp-email" class="form-control" placeholder="you@example.com" required>
+              </div>
+              <div class="form-group">
+                <label for="sp-topic" class="form-label">Topic</label>
+                <select id="sp-topic" class="form-control">
+                  <option value="General Question">General Question</option>
+                  <option value="CSV Import / Export">CSV Import / Export</option>
+                  <option value="Bug Report">Bug Report</option>
+                  <option value="Feature Suggestion">Feature Suggestion</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="sp-message" class="form-label">Message *</label>
+                <textarea id="sp-message" class="form-control" rows="4" placeholder="Describe how we can help..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Submit Request</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="card hidden" id="tickets-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Recent Submissions</h2>
+              <p class="card-subtitle">Saved in this browser</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="ticket-list" id="ticket-list"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="standalone-footer">
+    &copy; 2026 Ledgerly Finance Tracker &middot; <a href="index.html">Dashboard</a> &middot; <a href="login_screen.html">Log in</a>
+  </footer>
+
+  <script>
+    (function () {
+      const themeBtn = document.getElementById("theme-toggle");
+      themeBtn.addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const next = isDark ? "light" : "dark";
+        if (next === "dark") document.documentElement.setAttribute("data-theme", "dark");
+        else document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("ledgerly_theme", next);
+      });
+
+      // FAQ accordion
+      document.querySelectorAll(".faq-q").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.closest(".faq-item").classList.toggle("open");
+        });
+      });
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      const TICKET_KEY = "ledgerly_support_tickets";
+      function loadTickets() {
+        try {
+          return JSON.parse(localStorage.getItem(TICKET_KEY) || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function renderTickets() {
+        const list = loadTickets();
+        const card = document.getElementById("tickets-card");
+        const container = document.getElementById("ticket-list");
+        if (!list.length) {
+          card.classList.add("hidden");
+          return;
+        }
+        card.classList.remove("hidden");
+        container.innerHTML = list
+          .slice(0, 5)
+          .map((t) => `
+            <div class="ticket-item">
+              <div class="ticket-head">
+                <span>${escapeHtml(t.topic)}</span>
+                <span class="status-badge ok">Saved</span>
+              </div>
+              <div class="ticket-body">${escapeHtml(t.message)}</div>
+              <div class="tx-note" style="margin-top:6px;">${escapeHtml(t.date)}</div>
+            </div>
+          `)
+          .join("");
+      }
+
+      const alertEl = document.getElementById("support-alert");
+      function showAlert(msg, type) {
+        alertEl.textContent = msg;
+        alertEl.className = "auth-alert show " + type;
+      }
+
+      document.getElementById("support-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("sp-name").value.trim();
+        const email = document.getElementById("sp-email").value.trim();
+        const topic = document.getElementById("sp-topic").value;
+        const message = document.getElementById("sp-message").value.trim();
+
+        if (!name || !email || !email.includes("@") || !message) {
+          showAlert("Please fill in your name, a valid email, and a message.", "error");
+          return;
+        }
+
+        const tickets = loadTickets();
+        tickets.unshift({
+          name,
+          email,
+          topic,
+          message,
+          date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+        });
+        localStorage.setItem(TICKET_KEY, JSON.stringify(tickets));
+        e.target.reset();
+        showAlert("Request recorded locally. Thank you for reaching out.", "success");
+        renderTickets();
+      });
+
+      renderTickets();
+    })();
+  </script>
+</body>
 </html>

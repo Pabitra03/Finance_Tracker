@@ -114,18 +114,11 @@
 
       <div class="sidebar-footer">
         <div class="account-card">
-          <div class="avatar" id="user-avatar">G</div>
+          <div class="avatar" id="user-avatar">P</div>
           <div class="account-info">
-            <div class="account-name" id="user-name">Guest Workspace</div>
-            <div class="account-email" id="user-email">Saved locally</div>
+            <div class="account-name" id="user-name">Personal Ledger</div>
+            <div class="account-email" id="user-email">Saved locally in browser</div>
           </div>
-        </div>
-        <div class="account-actions" id="account-actions-guest">
-          <a href="login_screen.html" class="btn btn-secondary btn-sm">Log in</a>
-          <a href="sign_up.html" class="btn btn-primary btn-sm">Sign up</a>
-        </div>
-        <div class="account-actions hidden" id="account-actions-user">
-          <button type="button" class="btn btn-secondary btn-sm" id="logout-btn">Sign out</button>
         </div>
       </div>
     </aside>
@@ -242,6 +235,30 @@
               <div class="kpi-meta" id="kpi-savings-meta"></div>
             </article>
           </div>
+
+          <!-- Quick Add Expense / Income -->
+          <article class="card quick-log-card no-print">
+            <div class="quick-log-head">
+              <div>
+                <h2 class="card-title">Quick Log Entry</h2>
+                <p class="card-subtitle">Record an expense or income directly without opening a modal</p>
+              </div>
+            </div>
+            <form id="quick-tx-form" class="quick-log-grid" novalidate>
+              <select id="qtx-type" class="form-control" aria-label="Entry type">
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+              </select>
+              <input type="number" step="0.01" min="0.01" id="qtx-amount" class="form-control tabular" placeholder="Amount" aria-label="Amount" required>
+              <input type="text" id="qtx-desc" class="form-control" placeholder="What was this for? (e.g., Coffee, Groceries)" aria-label="Description" required>
+              <select id="qtx-category" class="form-control" aria-label="Category"></select>
+              <input type="date" id="qtx-date" class="form-control" aria-label="Date" required>
+              <button type="submit" class="btn btn-primary">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+                Log
+              </button>
+            </form>
+          </article>
 
           <!-- Charts row -->
           <div class="dashboard-grid">

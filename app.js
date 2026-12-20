@@ -8,9 +8,7 @@
 
   const STORAGE_KEYS = {
     data: "ledgerly_data_v2",
-    theme: "ledgerly_theme",
-    session: "ledgerly_session",
-    users: "ledgerly_users"
+    theme: "ledgerly_theme"
   };
 
   // Base storage currency is INR. Display converts using reference FX rates.
@@ -252,7 +250,7 @@
 
     return {
       currency: "INR",
-      profile: { name: "Guest Workspace", email: "Saved locally" },
+      profile: { name: "Personal Ledger", email: "Saved locally in browser" },
       transactions: tx,
       budgets,
       goals
@@ -292,43 +290,24 @@
     }
   }
 
-  // Session / Account sync (from login_screen.html / sign_up.html)
-  function syncSessionUI() {
-    let session = null;
-    try {
-      session = JSON.parse(localStorage.getItem(STORAGE_KEYS.session) || "null");
-    } catch (e) {}
+  // Profile sync (local workspace, no login required)
+  function syncProfileUI() {
+    const displayName = state.profile?.name || "Personal Ledger";
+    const displayEmail = state.profile?.email || "Saved locally in browser";
 
-    const nameEl = $("#user-name");
-    const emailEl = $("#user-email");
-    const avatarEl = $("#user-avatar");
-    const guestBtns = $("#account-actions-guest");
-    const userBtns = $("#account-actions-user");
-
-    const displayName = session?.name || state.profile?.name || "Guest Workspace";
-    const displayEmail = session?.email || state.profile?.email || "Saved locally";
-
-    nameEl.textContent = displayName;
-    emailEl.textContent = displayEmail;
+    $("#user-name").textContent = displayName;
+    $("#user-email").textContent = displayEmail;
 
     const initials = displayName
       .split(/\s+/)
       .filter(Boolean)
       .slice(0, 2)
       .map((s) => s[0].toUpperCase())
-      .join("") || "G";
-    avatarEl.textContent = initials;
+      .join("") || "P";
+    $("#user-avatar").textContent = initials;
 
-    if (session && session.email) {
-      guestBtns.classList.add("hidden");
-      userBtns.classList.remove("hidden");
-    } else {
-      guestBtns.classList.remove("hidden");
-      userBtns.classList.add("hidden");
-    }
-
-    $("#profile-name").value = displayName === "Guest Workspace" ? "" : displayName;
-    $("#profile-email").value = displayEmail === "Saved locally" ? "" : displayEmail;
+    $("#profile-name").value = displayName === "Personal Ledger" ? "" : displayName;
+    $("#profile-email").value = displayEmail === "Saved locally in browser" ? "" : displayEmail;
   }
 
   // Theme management
@@ -453,7 +432,25 @@
     });
 
     populateFilterCategories();
+    syncQuickForm();
     renderCurrentView();
+  }
+
+  function syncQuickForm() {
+    const qType = $("#qtx-type").value || "expense";
+    const map = qType === "income" ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+    const catSel = $("#qtx-category");
+    const prev = catSel.value;
+    const keys = Object.keys(map);
+    catSel.innerHTML = keys.map((k) => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join("");
+    if (keys.includes(prev)) catSel.value = prev;
+    $("#qtx-amount").placeholder = `Amount (${getCurrency().symbol})`;
+
+    const qDate = $("#qtx-date");
+    if (!qDate.value) {
+      const today = new Date();
+      qDate.value = toISODate(today.getFullYear(), today.getMonth(), today.getDate());
+    }
   }
 
   function renderCurrentView() {
@@ -1588,13 +1585,13 @@
         if (!parsed || !Array.isArray(parsed.transactions)) throw new Error("Invalid format");
         state = {
           currency: parsed.currency && CURRENCIES[parsed.currency] ? parsed.currency : "INR",
-          profile: parsed.profile || { name: "Guest Workspace", email: "Saved locally" },
+          profile: parsed.profile || { name: "Personal Ledger", email: "Saved locally in browser" },
           transactions: parsed.transactions,
           budgets: parsed.budgets || {},
           goals: Array.isArray(parsed.goals) ? parsed.goals : []
         };
         saveState();
-        syncSessionUI();
+        syncProfileUI();
         renderAll();
         showToast(`Restored ${state.transactions.length} transactions`, "success");
       } catch (e) {
@@ -1668,11 +1665,52 @@
     $("#pref-theme-light").addEventListener("click", () => applyTheme("light"));
     $("#pref-theme-dark").addEventListener("click", () => applyTheme("dark"));
 
-    // Sign out
-    $("#logout-btn").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEYS.session);
-      syncSessionUI();
-      showToast("Signed out of local session");
+    // Quick Log Entry form
+    $("#qtx-type").addEventListener("change", syncQuickForm);
+    $("#quick-tx-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const type = $("#qtx-type").value;
+      const amtDisplay = parseFloat($("#qtx-amount").value);
+      const description = $("#qtx-desc").value.trim();
+      const category = $("#qtx-category").value;
+      const date = $("#qtx-date").value;
+
+      if (!isFinite(amtDisplay) || amtDisplay <= 0) {
+        showToast("Enter an amount greater than 0.", "error");
+        $("#qtx-amount").focus();
+        return;
+      }
+      if (!description) {
+        showToast("Enter a short description.", "error");
+        $("#qtx-desc").focus();
+        return;
+      }
+      if (!date) {
+        showToast("Select a valid date.", "error");
+        $("#qtx-date").focus();
+        return;
+      }
+
+      state.transactions.push({
+        id: uid(),
+        type,
+        amount: toBase(amtDisplay),
+        date,
+        description,
+        category,
+        method: "UPI",
+        note: "",
+        recurring: false
+      });
+
+      const parts = date.split("-").map(Number);
+      selectedDate = new Date(parts[0], parts[1] - 1, 1);
+
+      $("#qtx-amount").value = "";
+      $("#qtx-desc").value = "";
+      saveState();
+      renderAll();
+      showToast(`${type === "income" ? "Income" : "Expense"} logged: ${description}`, "success");
     });
 
     // Open Add modals
@@ -1938,20 +1976,11 @@
     // Profile form
     $("#profile-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = $("#profile-name").value.trim() || "Guest Workspace";
-      const email = $("#profile-email").value.trim() || "Saved locally";
+      const name = $("#profile-name").value.trim() || "Personal Ledger";
+      const email = $("#profile-email").value.trim() || "Saved locally in browser";
       state.profile = { name, email };
       saveState();
-
-      // Update active session name/email if signed in
-      try {
-        const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.session) || "null");
-        if (s) {
-          localStorage.setItem(STORAGE_KEYS.session, JSON.stringify({ ...s, name, email }));
-        }
-      } catch (err) {}
-
-      syncSessionUI();
+      syncProfileUI();
       showToast("Profile updated", "success");
     });
 
@@ -1971,7 +2000,7 @@
 
   // Boot
   applyTheme(currentTheme());
-  syncSessionUI();
+  syncProfileUI();
   bindEvents();
   renderAll();
 })();

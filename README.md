@@ -12,15 +12,14 @@ A responsive personal finance tracker built with clean, modern **HTML, CSS, and 
 - **Multi-Currency**: Clean switching between **INR (₹)**, **USD ($)**, **EUR (€)**, and **GBP (£)** using built-in reference rates and tabular numeral alignment.
 - **Light & Dark Mode**: Neutral slate and emerald palette with automatic system preference detection and manual toggle.
 - **Import / Export / Backup**: Import and export CSV files, print clean PDF statements (`@media print`), and download/restore full JSON backups.
-- **Unified Account & Support Pages**: Matching `login_screen.html`, `sign_up.html`, and `support.html` pages with client-side validation and FAQ accordion.
+- **Zero-Friction Workspace**: Opens directly into your expense tracker with no login wall; all entries persist automatically in `localStorage`.
+- **Support Page**: Matching `support.html` page with collapsible FAQ accordion and local support ticket form.
 
 ## Files
 
-- `index.html` — Main responsive finance tracker dashboard and modals
+- `index.html` — Main responsive finance tracker dashboard, quick expense bar, and modals
 - `style.css` — Unified design system, light/dark themes, responsive breakpoints, and print stylesheet
 - `app.js` — Application state, `localStorage` persistence, interactive SVG charts, filtering, CSV/JSON I/O
-- `login_screen.html` — Local workspace sign-in page
-- `sign_up.html` — Local workspace registration page with password strength indicator
 - `support.html` — FAQ accordion and local support ticket form
 
 ## Getting Started
@@ -29,4 +28,4 @@ Open `index.html` directly in any modern browser. Six months of realistic sample
 
 ## Live Site
 
-- [Finance Tracker](https://finance-tracker7894.netlify.app/)
+- [Finance Tracker](https://financetracker-lovat-seven.vercel.app/)

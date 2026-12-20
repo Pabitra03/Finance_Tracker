@@ -7,7 +7,7 @@
   "use strict";
 
   const STORAGE_KEYS = {
-    data: "ledgerly_data_v2",
+    data: "ledgerly_data_v3",
     theme: "ledgerly_theme"
   };
 
@@ -62,6 +62,7 @@
   let editingGoalId = null;
   let contributingGoalId = null;
   let pendingConfirmFn = null;
+  let welcomeDismissed = false;
 
   // Helpers
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -257,6 +258,16 @@
     };
   }
 
+  function createEmptyData() {
+    return {
+      currency: "INR",
+      profile: { name: "Personal Ledger", email: "Saved locally in browser" },
+      transactions: [],
+      budgets: {},
+      goals: []
+    };
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEYS.data);
@@ -265,7 +276,7 @@
         if (parsed && Array.isArray(parsed.transactions)) {
           return {
             currency: parsed.currency && CURRENCIES[parsed.currency] ? parsed.currency : "INR",
-            profile: parsed.profile || { name: "Guest Workspace", email: "Saved locally" },
+            profile: parsed.profile || { name: "Personal Ledger", email: "Saved locally in browser" },
             transactions: parsed.transactions,
             budgets: parsed.budgets || {},
             goals: Array.isArray(parsed.goals) ? parsed.goals : []
@@ -273,13 +284,13 @@
         }
       }
     } catch (e) {
-      // Fallback to fresh sample state
+      // Fallback to clean empty state
     }
-    const sample = createSampleData();
+    const empty = createEmptyData();
     try {
-      localStorage.setItem(STORAGE_KEYS.data, JSON.stringify(sample));
+      localStorage.setItem(STORAGE_KEYS.data, JSON.stringify(empty));
     } catch (e) {}
-    return sample;
+    return empty;
   }
 
   function saveState() {
@@ -446,6 +457,9 @@
     if (keys.includes(prev)) catSel.value = prev;
     $("#qtx-amount").placeholder = `Amount (${getCurrency().symbol})`;
 
+    const submitLabel = $("#qtx-submit-btn span");
+    if (submitLabel) submitLabel.textContent = qType === "income" ? "Add Income" : "Add Expense";
+
     const qDate = $("#qtx-date");
     if (!qDate.value) {
       const today = new Date();
@@ -487,6 +501,11 @@
   }
 
   function renderOverview() {
+    const banner = $("#welcome-banner");
+    if (banner) {
+      banner.classList.toggle("hidden", state.transactions.length > 0 || welcomeDismissed);
+    }
+
     const key = getMonthKey(selectedDate);
     const prevKey = getMonthKey(shiftMonth(selectedDate, -1));
     const monthTx = getMonthTransactions(key);
@@ -1035,10 +1054,16 @@
       grid.innerHTML = `
         <article class="card" style="grid-column:1 / -1;">
           <div class="empty-state">
+            <div class="empty-state-icon">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v18"></path><path d="M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.8 5 3.3 5 1.4 5 3.4-2.2 3.3-5 3.3-5-1.2-5-3.2"></path></svg>
+            </div>
             <h3>No budgets set yet</h3>
             <p>Create category limits to monitor your monthly spending automatically.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="empty-add-budget">Set Your First Budget</button>
           </div>
         </article>`;
+      const btn = $("#empty-add-budget", grid);
+      if (btn) btn.addEventListener("click", () => openBudgetModal());
       return;
     }
 
@@ -1110,10 +1135,16 @@
       grid.innerHTML = `
         <article class="card" style="grid-column:1 / -1;">
           <div class="empty-state">
+            <div class="empty-state-icon">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>
+            </div>
             <h3>No savings goals yet</h3>
             <p>Add a target like an emergency fund, laptop, or trip to stay motivated.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="empty-add-goal">Create a Savings Goal</button>
           </div>
         </article>`;
+      const btn = $("#empty-add-goal", grid);
+      if (btn) btn.addEventListener("click", () => openGoalModal());
       return;
     }
 
@@ -1664,6 +1695,30 @@
     $("#theme-toggle").addEventListener("click", () => applyTheme(currentTheme() === "dark" ? "light" : "dark"));
     $("#pref-theme-light").addEventListener("click", () => applyTheme("light"));
     $("#pref-theme-dark").addEventListener("click", () => applyTheme("dark"));
+
+    // Welcome banner & quick-fill presets
+    $("#welcome-dismiss").addEventListener("click", () => {
+      welcomeDismissed = true;
+      $("#welcome-banner").classList.add("hidden");
+    });
+    $("#welcome-load-demo").addEventListener("click", () => {
+      const cur = state.currency;
+      state = createSampleData();
+      state.currency = cur;
+      saveState();
+      renderAll();
+      showToast("Sample data loaded. You can clear it anytime in Settings.", "success");
+    });
+
+    $$(".preset-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        $("#qtx-type").value = chip.dataset.presetType || "expense";
+        syncQuickForm();
+        $("#qtx-category").value = chip.dataset.presetCat || "Other";
+        $("#qtx-desc").value = chip.dataset.presetDesc || "";
+        $("#qtx-amount").focus();
+      });
+    });
 
     // Quick Log Entry form
     $("#qtx-type").addEventListener("change", syncQuickForm);

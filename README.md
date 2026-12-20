@@ -24,7 +24,7 @@ A responsive personal finance tracker built with clean, modern **HTML, CSS, and 
 
 ## Getting Started
 
-Open `index.html` directly in any modern browser. Six months of realistic sample data load automatically on first visit and can be replaced or cleared from **Settings → Data & Backup**.
+Open `index.html` directly in any modern browser. It starts clean with zero dummy entries, and you can optionally load sample data from the welcome banner or **Settings → Data & Backup**.
 
 ## Live Site
 

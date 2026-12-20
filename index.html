@@ -236,12 +236,33 @@
             </article>
           </div>
 
+          <!-- First-time Welcome Banner (shown when empty) -->
+          <div class="welcome-banner hidden no-print" id="welcome-banner">
+            <div class="welcome-banner-text">
+              <h2>Welcome to your fresh expense workspace</h2>
+              <p>Log your first expense or income below, or load sample data anytime to preview the charts.</p>
+            </div>
+            <div class="welcome-banner-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="welcome-load-demo">Try Sample Data</button>
+              <button type="button" class="btn-icon-only" id="welcome-dismiss" aria-label="Dismiss welcome message" title="Dismiss">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+              </button>
+            </div>
+          </div>
+
           <!-- Quick Add Expense / Income -->
           <article class="card quick-log-card no-print">
             <div class="quick-log-head">
               <div>
                 <h2 class="card-title">Quick Log Entry</h2>
-                <p class="card-subtitle">Record an expense or income directly without opening a modal</p>
+                <p class="card-subtitle">Pick a quick preset or type any expense or income</p>
+              </div>
+              <div class="quick-presets" id="quick-presets" aria-label="Quick entry presets">
+                <button type="button" class="preset-chip" data-preset-type="expense" data-preset-cat="Groceries" data-preset-desc="Groceries">Groceries</button>
+                <button type="button" class="preset-chip" data-preset-type="expense" data-preset-cat="Food & Dining" data-preset-desc="Lunch &amp; Coffee">Lunch / Coffee</button>
+                <button type="button" class="preset-chip" data-preset-type="expense" data-preset-cat="Transport" data-preset-desc="Travel &amp; Fuel">Transport</button>
+                <button type="button" class="preset-chip" data-preset-type="expense" data-preset-cat="Utilities" data-preset-desc="Bills &amp; Utilities">Bills</button>
+                <button type="button" class="preset-chip" data-preset-type="income" data-preset-cat="Salary" data-preset-desc="Salary">Salary</button>
               </div>
             </div>
             <form id="quick-tx-form" class="quick-log-grid" novalidate>
@@ -253,9 +274,9 @@
               <input type="text" id="qtx-desc" class="form-control" placeholder="What was this for? (e.g., Coffee, Groceries)" aria-label="Description" required>
               <select id="qtx-category" class="form-control" aria-label="Category"></select>
               <input type="date" id="qtx-date" class="form-control" aria-label="Date" required>
-              <button type="submit" class="btn btn-primary">
+              <button type="submit" class="btn btn-primary" id="qtx-submit-btn">
                 <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
-                Log
+                <span>Add Expense</span>
               </button>
             </form>
           </article>
